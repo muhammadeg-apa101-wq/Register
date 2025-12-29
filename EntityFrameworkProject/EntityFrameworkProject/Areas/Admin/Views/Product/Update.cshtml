@@ -1,0 +1,68 @@
+﻿@model UpdateProductVM
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Product Update</h4>
+
+            <form asp-action="Update" method="post" enctype="multipart/form-data">
+
+
+                <input type="hidden" asp-for="Id" />
+
+
+                <div class="form-group">
+                    <label>Main Image</label><br />
+                    <img src="~/img/@Model.MainPhoto" width="200" height="200" />
+                </div>
+
+
+                <div class="form-group">
+                    <label>Additional Images</label><br />
+                    @if (Model.AdditionalPhotos != null)
+                    {
+                        foreach (var item in Model.AdditionalPhotos)
+                        {
+                            <img src="~/img/@item" width="200" height="200" class="me-2 mb-2" />
+                        }
+                    }
+                </div>
+
+
+                <div class="form-group">
+                    <label>Change Main Image</label>
+                    <input asp-for="MainImage" class="form-control" />
+                    <span class="text-danger" asp-validation-for="MainImage"></span>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Change Additional Images</label>
+                    <input asp-for="AdditionalImages" class="form-control" multiple />
+                    <span class="text-danger" asp-validation-for="AdditionalImages"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Name</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span class="text-danger" asp-validation-for="Name"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Price</label>
+                    <input asp-for="Price" class="form-control" />
+                    <span class="text-danger" asp-validation-for="Price"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.Categories"></select>
+                    <span class="text-danger" asp-validation-for="CategoryId"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Update</button>
+                <a asp-action="Index" class="btn btn-light">Back</a>
+            </form>
+        </div>
+    </div>
+</div>
